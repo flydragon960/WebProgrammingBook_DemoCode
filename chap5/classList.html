@@ -1,18 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><meta charset="utf-8"><title>classList</title>
-  <style> .highlight { color: red; font-size: 24px; } </style>
+  <style>
+    .card      { padding: 12px; border: 2px solid #3b6b7a; background: #ddebf2;
+                 border-radius: 8px; max-width: 520px; }
+    .highlight { color: red; font-size: 24px; }
+    code { background: #f4f4f4; padding: 2px 6px; }
+  </style>
 </head>
 <body>
   <h1>classList — switch classes instead of many style lines</h1>
-  <p id="myPara" class="highlight">Keep the look in the style sheet; switch classes from JavaScript.</p>
+  <p id="myPara" class="card highlight">Keep the look in the style sheet; switch classes from JavaScript.</p>
+
   <button onclick="run()">Toggle .highlight</button>
+  <button onclick="overwrite()">className = "card" (compare)</button>
+  <button onclick="reset()">Reset</button>
+
+  <p>Current class attribute: <code id="current"></code></p>
+
   <script>
+    const para = document.getElementById("myPara");
+
+    function show() {
+      document.getElementById("current").textContent =
+        'class="' + para.className + '"';
+    }
+
     function run() {
-      const para = document.getElementById("myPara");
-      para.classList.toggle("highlight");   // on / off in one call
+      para.classList.toggle("highlight");   // only .highlight changes; .card stays
+      show();
       // also available: classList.add(...), classList.remove(...), classList.contains(...)
     }
+
+    // The old way: className replaces the WHOLE attribute.
+    // Same result as removing .highlight, but you must retype every class to keep.
+    function overwrite() {
+      para.className = "card";
+      show();
+    }
+
+    function reset() {
+      para.className = "card highlight";
+      show();
+    }
+
+    show();
   </script>
 </body>
 </html>
