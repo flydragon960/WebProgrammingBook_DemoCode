@@ -31,6 +31,7 @@ def add(a: int, b: int) -> int:
     return a + b
 
 print(add(3, 4))   # 7
+print(add("3", "4"))   
 
 # ------------------------------------------------------------------
 # Input conversion: input() always returns str
